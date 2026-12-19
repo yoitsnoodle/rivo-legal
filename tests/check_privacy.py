@@ -105,7 +105,7 @@ PRIVACY_AND_SUPPORT = (
      "avisos de publicaciones solo de creadores que sigues y de personas de tu círculo"),
     ("following a regular account gives no alerts", "seguir una cuenta regular no da avisos"),
     ("share a post with their circle only", "compartir una publicación solo con su círculo"),
-    ("only their circle can open the follower list", "solo su círculo puede abrir la lista de seguidores"),
+    ("only their circle can open the follower and following lists", "solo su círculo puede abrir las listas de seguidores y seguidos"),
     ("creators you follow", "creadores que sigues"),
     ("+1 photos", "fotos +1"),
     ("personal coordinates", "coordenadas personales"),
