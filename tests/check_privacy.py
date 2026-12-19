@@ -57,6 +57,8 @@ OBSOLETE = (
     "explicit consent from the creator", "consentimiento explícito del creador",
     "followers and circle can react", "seguidores y tu círculo pueden reaccionar",
     "follow you or are in your circle can react", "te siguen o están en tu círculo pueden reaccionar",
+    "optional post alerts for a regular account", "avisos opcionales de publicaciones de una cuenta regular",
+    "turn on alerts for a regular account", "activas los avisos de una cuenta regular",
 )
 ALL_PAGES = (
     ("regular and creator", "regular y creador"),
@@ -99,9 +101,11 @@ PRIVACY_AND_SUPPORT = (
     ("new request and acceptance", "enviar y aceptar una nueva solicitud"),
     ("no meals to either home tab", "ninguna de las dos pestañas de inicio"),
     ("appear on home only if you’re in each other’s circle", "solo aparecen en inicio si están en el mismo círculo"),
-    ("optional post alerts for a regular account open their profile",
-     "avisos opcionales de publicaciones de una cuenta regular abren su perfil"),
-    ("turning on alerts gives no circle access", "activarlos no da acceso al círculo"),
+    ("post alerts only from creators you follow and people in your circle",
+     "avisos de publicaciones solo de creadores que sigues y de personas de tu círculo"),
+    ("following a regular account gives no alerts", "seguir una cuenta regular no da avisos"),
+    ("share a post with their circle only", "compartir una publicación solo con su círculo"),
+    ("only their circle can open the follower and following lists", "solo su círculo puede abrir las listas de seguidores y seguidos"),
     ("creators you follow", "creadores que sigues"),
     ("+1 photos", "fotos +1"),
     ("personal coordinates", "coordenadas personales"),
