@@ -149,6 +149,7 @@
 <ul>
   <li><strong>Supabase</strong>: database, sign-in and file storage.</li>
   <li><strong>Cloudflare</strong>: photo storage and the rivo.life domain. It also compares photos it delivers for us with lists of known child sexual abuse images.</li>
+  <li><strong>Backblaze</strong>: a private second copy of photos, so they aren't lost if our main storage fails. When you delete a photo, it leaves this copy within about 8 days.</li>
   <li><strong>OpenAI</strong>: automatic photo checks, as described above. See <a href="https://developers.openai.com/api/docs/guides/your-data/">how OpenAI handles data</a> for details about its moderation service.</li>
   <li><strong>Vercel</strong>: the servers behind rivo.life and the app's online features.</li>
   <li><strong>OneSignal</strong>: push notifications and Live Activities (your push tokens, your Rivo account ID and what the notification or Live Activity says).</li>
