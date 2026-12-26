@@ -72,7 +72,7 @@
 
 <h2>Información que recopilamos</h2>
 <p><strong>Información de la cuenta.</strong> Creas tu cuenta con Iniciar sesión con Apple, en la app o en rivo.life. Recibimos un identificador de tu cuenta de Apple y el correo que Apple comparte con nosotros, que puede ser una dirección de reenvío privada si elegiste "Ocultar mi correo". También eliges un nombre de usuario y puedes agregar un nombre visible, bio, foto de perfil, foto de portada, ciudad y enlaces a redes sociales.</p>
-<p><strong>Lo que registras y creas.</strong> Registros (nombre, categoría, calificación, notas, etiquetas, precio, fecha y fotos), el lugar que eliges (nombre, dirección, ciudad, país y coordenadas en el mapa), recetas (ingredientes, pasos, fotos de los pasos, temporizadores y tips), los detalles de bebidas fuera del menú que agregues (cómo pedirla, base, sabores y el nombre del bartender si lo escribes), favoritos, guías, lugares guardados, reacciones, toques (el mensaje y cualquier lugar y hora que agregues) y las respuestas de un toque, y las cuentas de Rivo que etiquetas como compañeros. Si fijas registros arriba en tu perfil o eliges un color de perfil de Rivo+, guardamos qué registros fijaste y el color que elegiste con tu perfil.</p>
+<p><strong>Lo que registras y creas.</strong> Registros (nombre, categoría, calificación, notas, etiquetas, precio, tipo de cocina, fecha y fotos), el lugar que eliges (nombre, dirección, ciudad, país y coordenadas en el mapa), recetas (ingredientes, pasos, fotos de los pasos, temporizadores y tips), los detalles de bebidas fuera del menú que agregues (cómo pedirla, base, sabores y el nombre del bartender si lo escribes), favoritos, guías, lugares guardados, reacciones, toques (el mensaje y cualquier lugar y hora que agregues) y las respuestas de un toque, y las cuentas de Rivo que etiquetas como compañeros. Si fijas registros arriba en tu perfil o eliges un color de perfil de Rivo+, guardamos qué registros fijaste y el color que elegiste con tu perfil.</p>
 <p><strong>+1s (fotos de grupo).</strong> Puedes agregar una foto de grupo después de etiquetar a las personas en una comida. Por defecto, la foto es para ti y los miembros de tu Círculo con acceso al registro y a todas las etiquetas de compañeros. Rivo comprueba cada foto por separado. Quien la publicó o cualquier persona etiquetada puede ocultarla. Los registros privados nunca comparten fotos +1.</p>
 <p>En una publicación pública de un Creador, las personas etiquetadas que también son Creadores se muestran a todos, sin que nadie tenga que aprobarlo. Las personas etiquetadas con una cuenta Regular solo se muestran al Círculo del Creador. La foto +1 solo se muestra en público cuando todas las personas etiquetadas son Creadores; si no, se queda con el Círculo del Creador. Siempre ves tu propia etiqueta. Los bloqueos se aplican, y quien publicó la foto +1 o cualquier persona etiquetada puede ocultarla.</p>
 <p><strong>Enlaces que guardas.</strong> Cuando guardas un enlace de Instagram, TikTok u otro sitio en Quiero probar (desde el menú de compartir o pegándolo), Rivo guarda el enlace, el nombre y el lugar que escribes, y una imagen de vista previa. Para obtener la vista previa, tu dispositivo le pregunta a ese sitio web (por ejemplo, al servicio público de vista previa de TikTok) sobre el enlace. Los enlaces guardados se quedan en el diario de tu dispositivo.</p>
@@ -151,6 +151,7 @@
 <ul>
   <li><strong>Supabase</strong>: base de datos, inicio de sesión y almacenamiento de archivos.</li>
   <li><strong>Cloudflare</strong>: almacenamiento de fotos y el dominio rivo.life. También compara las fotos que entrega por nosotros con listas de imágenes conocidas de abuso sexual infantil.</li>
+  <li><strong>Backblaze</strong>: una segunda copia privada de las fotos, para que no se pierdan si falla nuestro almacenamiento principal. Cuando borras una foto, sale de esta copia en unos 8 días.</li>
   <li><strong>OpenAI</strong>: revisión automática de fotos, como se explica arriba. Consulta <a href="https://developers.openai.com/api/docs/guides/your-data/">cómo maneja OpenAI los datos</a> para conocer los detalles de su servicio de moderación.</li>
   <li><strong>Vercel</strong>: los servidores detrás de rivo.life y las funciones en línea de la app.</li>
   <li><strong>OneSignal</strong>: notificaciones push y Actividades en vivo (tus tokens push, el ID de tu cuenta de Rivo y lo que dice la notificación o la Actividad en vivo).</li>
@@ -188,7 +189,7 @@
 <p>Si cambiamos este aviso, actualizaremos la fecha de arriba. Si son cambios importantes, también te avisaremos en la app.</p>
 
 <h2>Contacto</h2>
-<p>Preguntas o solicitudes: <a href="mailto:support@rivo.life">support@rivo.life</a><br>Rivo Foundry LLC, 5900 Balcones Drive Ste 100, Austin, TX 78731</p>
+<p>Preguntas o solicitudes: <a href="mailto:support@rivo.life">support@rivo.life</a><br>Rivo Foundry LLC</p>
 
 <div class="footer">
   &copy; 2026 Rivo Foundry LLC. Todos los derechos reservados.
