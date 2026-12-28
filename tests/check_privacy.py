@@ -58,6 +58,9 @@ OBSOLETE = (
     "followers and circle can react", "seguidores y tu círculo pueden reaccionar",
     "follow you or are in your circle can react", "te siguen o están en tu círculo pueden reaccionar",
     "optional post alerts for a regular account", "avisos opcionales de publicaciones de una cuenta regular",
+    "following each other alone gives no circle", "seguirse mutuamente no da acceso al círculo",
+    "circle requires a new request and acceptance", "para volver al círculo hay que enviar",
+    "does not put you in their circle", "no te agrega a su círculo",
     "turn on alerts for a regular account", "activas los avisos de una cuenta regular",
 )
 ALL_PAGES = (
@@ -98,7 +101,11 @@ PRIVACY_AND_SUPPORT = (
     ("both follows", "ambos se siguen como antes"),
     ("only your follow", "solo tú dejas de seguir"),
     ("asks you to confirm that both of you will lose access", "te pide confirmar que ambos perderán el acceso"),
-    ("new request and acceptance", "enviar y aceptar una nueva solicitud"),
+    ("follow each other", "se siguen mutuamente"),
+    ("automatically in each other’s circle", "automáticamente al círculo del otro"),
+    ("every version of the app", "todas las versiones de la app"),
+    ("their following you doesn’t bring you back", "que esa persona te siga no te trae de vuelta"),
+    ("unfollow", "deja de seguirla y síguela otra vez"),
     ("no meals to either home tab", "ninguna de las dos pestañas de inicio"),
     ("appear on home only if you’re in each other’s circle", "solo aparecen en inicio si están en el mismo círculo"),
     ("post alerts only from creators you follow and people in your circle",
