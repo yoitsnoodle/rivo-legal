@@ -1,6 +1,7 @@
 """Run offline with python3 -I tests/check_privacy.py. No third-party packages."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,6 +135,46 @@ PRIVACY_AND_SUPPORT = (
 
 
 class PrivacyDrafts(unittest.TestCase):
+    def test_ask_rivo(self):
+        for lang, suffix, word in (("en", "", "AI"), ("es", "-es", "IA")):
+            with self.subTest(lang=lang):
+                policy = f"privacy-policy{suffix}.html"
+                pages = [(ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                         for stem in ("privacy-policy", "terms-of-use", "support")]
+                privacy, terms, support = pages
+                for page in pages:
+                    self.assertIn("<!-- Ask Rivo: update the publication date", page)
+                for page in (privacy, terms):
+                    self.assertEqual(page.count('id="ask-rivo"'), 1)
+                section = privacy.split('id="ask-rivo">')[1].split("<h2")[0]
+                plan = terms.split('id="ask-rivo">')[1].split("<h2")[0]
+                faq = support.split("<!-- Ask Rivo FAQ -->")[1].split("<!-- End Ask Rivo FAQ -->")[0]
+                for part in (section, plan, faq):
+                    self.assertEqual(len(re.findall(r"\b" + word + r"\b", part)), 1)
+                for provider in ("Anthropic", "OpenAI"):
+                    self.assertIn(provider, section)
+                    self.assertIn(provider, faq)
+                    self.assertIn(f"<strong>{provider}</strong>", privacy)
+                for url in ("https://privacy.claude.com/en/articles/7996866",
+                            "https://privacy.claude.com/en/articles/7996868",
+                            "https://developers.openai.com/api/docs/guides/your-data"):
+                    self.assertIn(f'href="{url}', section)
+                for part in (plan, faq):
+                    self.assertIn(f'href="{policy}#ask-rivo"', part)
+                    self.assertIn("Business Pro", part)
+                    self.assertIn("UTC", part)
+                self.assertNotIn("$", plan)
+                self.assertEqual(faq.count('class="faq-item"'), 10)
+                self.assertEqual(faq.count("<h3>"), 10)
+                self.assertEqual(faq.count("<p>"), 10)
+                self.assertIn(word, faq.split("</p>")[0])
+                self.assertIn("Forget everything" if lang == "en" else "Olvidar todo", faq)
+                self.assertIn("Don’t record guests" if lang == "en" else "No grabes a tus clientes", section)
+                unit = "days" if lang == "en" else "días"
+                for n in (30, 60, 90):
+                    self.assertIn(f"{n} {unit}", section)
+                self.assertIn("13 months" if lang == "en" else "13 meses", section)
+
     def test_pages(self):
         for stem in ("privacy-policy", "support", "terms-of-use"):
             names = (f"{stem}.html", f"{stem}-es.html")
