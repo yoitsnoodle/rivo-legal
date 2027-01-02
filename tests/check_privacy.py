@@ -163,6 +163,17 @@ class PrivacyDrafts(unittest.TestCase):
                     self.assertIn(f'href="{policy}#ask-rivo"', part)
                     self.assertIn("Business Pro", part)
                     self.assertIn("UTC", part)
+                for en, es in (
+                    ("without keeping the files on Rivo’s servers", "sin conservar los archivos en los servidores de Rivo"),
+                    ("in this browser until you save or discard them", "en este navegador hasta que los guardes o descartes"),
+                    ("Guided setup saves no files in the browser", "La configuración guiada no guarda archivos en el navegador"),
+                    ("only when you choose “Save dish and photo”", "cuando eliges “Guardar plato y foto”"),
+                    ("which dishes you track and when", "qué platillos sigues y desde cuándo"),
+                ):
+                    self.assertIn(en if lang == "en" else es, section)
+                self.assertIn("Rivo+ Business also apply to Business Pro" if lang == "en" else
+                              "Rivo+ Business también se aplican a Business Pro", plan)
+                self.assertIn("If you have a free period" if lang == "en" else "Si tienes un periodo gratis", plan)
                 self.assertNotIn("$", plan)
                 self.assertEqual(faq.count('class="faq-item"'), 10)
                 self.assertEqual(faq.count("<h3>"), 10)
