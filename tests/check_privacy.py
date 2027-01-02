@@ -24,6 +24,7 @@ class Page(HTMLParser):
             self.language = attrs.get("lang")
         if tag == "a" and "lang" in attrs:
             self.links.append((attrs["lang"], attrs.get("href")))
+        if tag in ("h1", "h2", "h3", "li") or attrs.get("class") == "faq-item":
             self.sections.append(tag)
         if tag not in ("meta", "br", "link", "img", "hr", "input"):
             self.stack.append(tag)
