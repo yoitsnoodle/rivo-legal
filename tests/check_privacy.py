@@ -1,6 +1,7 @@
 """Run offline with python3 -I tests/check_privacy.py. No third-party packages."""
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -134,6 +135,51 @@ PRIVACY_AND_SUPPORT = (
 
 
 class PrivacyDrafts(unittest.TestCase):
+    def test_ask_rivo(self):
+        for lang, suffix, word in (("en", "", "AI"), ("es", "-es", "IA")):
+            with self.subTest(lang=lang):
+                policy = f"privacy-policy{suffix}.html"
+                pages = [(ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8")
+                         for stem in ("privacy-policy", "terms-of-use")]
+                privacy, terms = pages
+                date = "January 2, 2027" if lang == "en" else "2 de enero de 2027"
+                for page in (privacy, terms):
+                    self.assertNotIn("<!-- Ask Rivo: update the publication date", page)
+                    self.assertIn(date, page.split('<p class="last-updated">')[1].split("</p>")[0])
+                    self.assertEqual(page.count('id="ask-rivo"'), 1)
+                section = privacy.split('id="ask-rivo">')[1].split("<h2")[0]
+                plan = terms.split('id="ask-rivo">')[1].split("<h2")[0]
+                self.assertNotIn("can remain on record" if lang == "en" else "puede quedar registrado", section)
+                for part in (section, plan):
+                    self.assertEqual(len(re.findall(r"\b" + word + r"\b", part)), 1)
+                for provider in ("Anthropic", "OpenAI"):
+                    self.assertIn(provider, section)
+                    self.assertIn(f"<strong>{provider}</strong>", privacy)
+                for url in ("https://privacy.claude.com/en/articles/7996866",
+                            "https://privacy.claude.com/en/articles/7996868",
+                            "https://developers.openai.com/api/docs/guides/your-data"):
+                    self.assertIn(f'href="{url}', section)
+                self.assertIn(f'href="{policy}#ask-rivo"', plan)
+                self.assertIn("Business Pro", plan)
+                self.assertIn("UTC", plan)
+                for en, es in (
+                    ("without keeping the files on Rivo’s servers", "sin conservar los archivos en los servidores de Rivo"),
+                    ("in your browser until you save or discard them", "en tu navegador hasta que los guardes o descartes"),
+                    ("Guided setup saves no files in the browser", "La configuración guiada no guarda archivos en el navegador"),
+                    ("only when you choose “Save dish and photo”", "cuando eliges “Guardar plato y foto”"),
+                    ("which dishes you track and when", "qué platillos sigues y desde cuándo"),
+                ):
+                    self.assertIn(en if lang == "en" else es, section)
+                self.assertIn("Rivo+ Business also apply to Business Pro" if lang == "en" else
+                              "Rivo+ Business también se aplican a Business Pro", plan)
+                self.assertIn("If you have a free period" if lang == "en" else "Si tienes un periodo gratis", plan)
+                self.assertNotIn("$", plan)
+                self.assertIn("Don’t record guests" if lang == "en" else "No grabes a tus clientes", section)
+                unit = "days" if lang == "en" else "días"
+                for n in (30, 60, 90):
+                    self.assertIn(f"{n} {unit}", section)
+                self.assertIn("13 months" if lang == "en" else "13 meses", section)
+
     def test_pages(self):
         for stem in ("privacy-policy", "support", "terms-of-use"):
             names = (f"{stem}.html", f"{stem}-es.html")
