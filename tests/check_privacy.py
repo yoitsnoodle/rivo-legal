@@ -24,6 +24,7 @@ class Page(HTMLParser):
             self.language = attrs.get("lang")
         if tag == "a" and "lang" in attrs:
             self.links.append((attrs["lang"], attrs.get("href")))
+        if tag in ("h1", "h2", "h3", "li") or attrs.get("class") == "faq-item":
             self.sections.append(tag)
         if tag not in ("meta", "br", "link", "img", "hr", "input"):
             self.stack.append(tag)
@@ -139,8 +140,8 @@ class PrivacyDrafts(unittest.TestCase):
             with self.subTest(lang=lang):
                 policy = f"privacy-policy{suffix}.html"
                 pages = [(ROOT / f"{stem}{suffix}.html").read_text(encoding="utf-8")
-                         for stem in ("privacy-policy", "terms-of-use")]
-                privacy, terms = pages
+                         for stem in ("privacy-policy", "terms-of-use", "support")]
+                privacy, terms, support = pages
                 date = "January 2, 2027" if lang == "en" else "2 de enero de 2027"
                 for page in (privacy, terms):
                     self.assertNotIn("<!-- Ask Rivo: update the publication date", page)
@@ -149,18 +150,21 @@ class PrivacyDrafts(unittest.TestCase):
                 section = privacy.split('id="ask-rivo">')[1].split("<h2")[0]
                 plan = terms.split('id="ask-rivo">')[1].split("<h2")[0]
                 self.assertNotIn("can remain on record" if lang == "en" else "puede quedar registrado", section)
-                for part in (section, plan):
+                faq = support.split("<!-- Ask Rivo FAQ -->")[1].split("<!-- End Ask Rivo FAQ -->")[0]
+                for part in (section, plan, faq):
                     self.assertEqual(len(re.findall(r"\b" + word + r"\b", part)), 1)
                 for provider in ("Anthropic", "OpenAI"):
                     self.assertIn(provider, section)
+                    self.assertIn(provider, faq)
                     self.assertIn(f"<strong>{provider}</strong>", privacy)
                 for url in ("https://privacy.claude.com/en/articles/7996866",
                             "https://privacy.claude.com/en/articles/7996868",
                             "https://developers.openai.com/api/docs/guides/your-data"):
                     self.assertIn(f'href="{url}', section)
-                self.assertIn(f'href="{policy}#ask-rivo"', plan)
-                self.assertIn("Business Pro", plan)
-                self.assertIn("UTC", plan)
+                for part in (plan, faq):
+                    self.assertIn(f'href="{policy}#ask-rivo"', part)
+                    self.assertIn("Business Pro", part)
+                    self.assertIn("UTC", part)
                 for en, es in (
                     ("without keeping the files on Rivo’s servers", "sin conservar los archivos en los servidores de Rivo"),
                     ("in your browser until you save or discard them", "en tu navegador hasta que los guardes o descartes"),
@@ -173,6 +177,11 @@ class PrivacyDrafts(unittest.TestCase):
                               "Rivo+ Business también se aplican a Business Pro", plan)
                 self.assertIn("If you have a free period" if lang == "en" else "Si tienes un periodo gratis", plan)
                 self.assertNotIn("$", plan)
+                self.assertEqual(faq.count('class="faq-item"'), 10)
+                self.assertEqual(faq.count("<h3>"), 10)
+                self.assertEqual(faq.count("<p>"), 10)
+                self.assertIn(word, faq.split("</p>")[0])
+                self.assertIn("Forget everything" if lang == "en" else "Olvidar todo", faq)
                 self.assertIn("Don’t record guests" if lang == "en" else "No grabes a tus clientes", section)
                 unit = "days" if lang == "en" else "días"
                 for n in (30, 60, 90):
